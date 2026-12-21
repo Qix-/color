@@ -30,6 +30,24 @@ it('Immutability', () => {
 	ok(c != c.rgb()); // eslint-disable-line eqeqeq
 });
 
+it('Uses explicit RGB channels on an RGB color', () => {
+	const red = Color('red');
+	deepEqual(red.rgb(0, 128, 255).array(), [0, 128, 255]);
+	deepEqual(red.rgb().array(), [255, 0, 0]);
+	deepEqual(red.array(), [255, 0, 0]);
+});
+
+it('Uses explicit HSL channels and alpha on an HSL color', () => {
+	const hsl = Color.hsl(180, 50, 40);
+	deepEqual(hsl.hsl(45, 60, 70, 0.4).array(), [45, 60, 70, 0.4]);
+	deepEqual(Color('red').hsl(45, 60, 70, 0.4).array(), [45, 60, 70, 0.4]);
+});
+
+it('Uses explicit CMYK channels on a CMYK color', () => {
+	const cmyk = Color.cmyk(0, 100, 100, 0);
+	deepEqual(cmyk.cmyk(75, 25, 0, 10).array(), [75, 25, 0, 10]);
+});
+
 it('Colors to JSON', () => {
 	deepEqual(Color('#0A1E19').rgb().toJSON(), {
 		color: [10, 30, 25],

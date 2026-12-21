@@ -410,12 +410,12 @@ for (const model of Object.keys(convert)) {
 
 	// Conversion methods
 	Color.prototype[model] = function (...arguments_) {
-		if (this.model === model) {
-			return new Color(this);
-		}
-
 		if (arguments_.length > 0) {
 			return new Color(arguments_, model);
+		}
+
+		if (this.model === model) {
+			return new Color(this);
 		}
 
 		return new Color([...assertArray(convert[this.model][model].raw(this.color)), this.valpha], model);
