@@ -218,7 +218,7 @@ Color.prototype = {
 
 	x: getset('xyz', 0, maxfn(95.047)),
 	y: getset('xyz', 1, maxfn(100)),
-	z: getset('xyz', 2, maxfn(108.833)),
+	z: getset('xyz', 2, maxfn(108.883)),
 
 	l: getset('lab', 0, maxfn(100)),
 	a: getset('lab', 1),
