@@ -654,6 +654,10 @@ it('CSS String getters', () => {
 
 it('Number getters', () => {
 	equal(Color('rgb(10, 30, 25)').rgbNumber(), 0xA_1E_19);
+	const mixed = Color('#f00').mix(Color('#00f'));
+	equal(mixed.rgbNumber(), 0x80_00_80);
+	equal(Color(mixed.rgbNumber()).hex(), mixed.hex());
+	equal(Color.rgb(15.49, 127.5, 254.75, 0.5).rgbNumber(), 0x0F_80_FF);
 });
 
 it('luminosity, etc.', () => {

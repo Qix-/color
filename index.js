@@ -257,7 +257,7 @@ Color.prototype = {
 
 	rgbNumber() {
 		const rgb = this.rgb().color;
-		return ((rgb[0] & 0xFF) << 16) | ((rgb[1] & 0xFF) << 8) | (rgb[2] & 0xFF);
+		return ((Math.round(rgb[0]) & 0xFF) << 16) | ((Math.round(rgb[1]) & 0xFF) << 8) | (Math.round(rgb[2]) & 0xFF);
 	},
 
 	luminosity() {
