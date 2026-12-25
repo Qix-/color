@@ -685,6 +685,7 @@ it('Manipulators wo/ mix', () => {
 		g: 107,
 		b: 107,
 	});
+	equal(Color.rgb(255, 0, 0, 0.5).grayscale().alpha(), 0.5);
 	deepEqual(Color({
 		r: 67,
 		g: 122,
