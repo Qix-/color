@@ -607,6 +607,13 @@ it('Capping values', () => {
 	equal(Color().alpha(3).alpha(), 1);
 });
 
+it('Caps XYZ at the D65 white point', () => {
+	equal(Color('white').xyz().z(), 108.883);
+	equal(Color.xyz(95.047, 100, 108.883).z(), 108.883);
+	equal(Color().z(200).z(), 108.883);
+	deepEqual(Color('white').xyz().rgb().round(2).array(), [255, 255, 255]);
+});
+
 it('Translate with channel setters', () => {
 	deepEqual(Color({
 		r: 0,
