@@ -806,3 +806,13 @@ it('Should parse alphas in RGBA hex notation correctly', () => {
 		Color('#000000aa').alpha(),
 	);
 });
+
+it('Caps adjusted channels in the stored color', () => {
+	const hsl = Color.hsl(15, 80, 80, 0.5);
+	deepEqual(hsl.lighten(0.5).array(), [15, 80, 100, 0.5]);
+	deepEqual(hsl.darken(1.5).array(), [15, 80, 0, 0.5]);
+	deepEqual(hsl.saturate(0.5).array(), [15, 100, 80, 0.5]);
+	deepEqual(hsl.desaturate(1.5).array(), [15, 0, 80, 0.5]);
+	deepEqual(Color.hwb(15, 80, 0).whiten(0.5).array(), [15, 100, 0]);
+	deepEqual(Color.hwb(15, 0, 80).blacken(0.5).array(), [15, 0, 100]);
+});

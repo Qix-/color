@@ -317,38 +317,32 @@ Color.prototype = {
 
 	lighten(ratio) {
 		const hsl = this.hsl();
-		hsl.color[2] += hsl.color[2] * ratio;
-		return hsl;
+		return hsl.lightness(hsl.color[2] + (hsl.color[2] * ratio));
 	},
 
 	darken(ratio) {
 		const hsl = this.hsl();
-		hsl.color[2] -= hsl.color[2] * ratio;
-		return hsl;
+		return hsl.lightness(hsl.color[2] - (hsl.color[2] * ratio));
 	},
 
 	saturate(ratio) {
 		const hsl = this.hsl();
-		hsl.color[1] += hsl.color[1] * ratio;
-		return hsl;
+		return hsl.saturationl(hsl.color[1] + (hsl.color[1] * ratio));
 	},
 
 	desaturate(ratio) {
 		const hsl = this.hsl();
-		hsl.color[1] -= hsl.color[1] * ratio;
-		return hsl;
+		return hsl.saturationl(hsl.color[1] - (hsl.color[1] * ratio));
 	},
 
 	whiten(ratio) {
 		const hwb = this.hwb();
-		hwb.color[1] += hwb.color[1] * ratio;
-		return hwb;
+		return hwb.white(hwb.color[1] + (hwb.color[1] * ratio));
 	},
 
 	blacken(ratio) {
 		const hwb = this.hwb();
-		hwb.color[2] += hwb.color[2] * ratio;
-		return hwb;
+		return hwb.wblack(hwb.color[2] + (hwb.color[2] * ratio));
 	},
 
 	grayscale() {
