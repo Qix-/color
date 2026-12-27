@@ -24,6 +24,15 @@ it('Color() instance (undefined)', () => {
 	ok((new Color(undefined)) instanceof Color);
 });
 
+it('Parses hex and keyword objects like the equivalent strings', () => {
+	deepEqual(Color({hex: 'FF0000'}).array(), [255, 0, 0]);
+	equal(Color({hex: 'FF0000'}).string(), 'rgb(255, 0, 0)');
+	deepEqual(Color({hex: '#FF000080'}).array(), [255, 0, 0, 128 / 255]);
+	deepEqual(Color({keyword: 'red'}).array(), [255, 0, 0]);
+	equal(Color({keyword: 'red'}).string(), 'rgb(255, 0, 0)');
+	deepEqual(Color({keyword: 'red', alpha: 0.5}).array(), [255, 0, 0, 0.5]);
+});
+
 it('Immutability', () => {
 	const c = Color(0xFF0000);
 	ok(c !== c.rgb());
