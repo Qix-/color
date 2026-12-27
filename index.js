@@ -85,12 +85,31 @@ function Color(object, model) {
 		this.model = hashedModelKeys[hashedKeys];
 
 		const {labels} = convert[this.model];
-		const color = [];
-		for (i = 0; i < labels.length; i++) {
-			color.push(object[labels[i]]);
-		}
 
-		this.color = zeroArray(color);
+		if (this.model === 'hex' || this.model === 'keyword') {
+			// These models hold a string, not numeric channels, so parse the
+			// value the same way as the equivalent string input. Keeping the
+			// string as a channel breaks string()/round() and drops any
+			// alpha encoded in an 8-digit hex value.
+			let value = object[labels[0]];
+			if (this.model === 'hex' && typeof value === 'string' && !value.startsWith('#')) {
+				value = '#' + value;
+			}
+
+			const parsed = new Color(value);
+			this.model = parsed.model;
+			this.color = [...parsed.color];
+			if (!('alpha' in object)) {
+				this.valpha = parsed.valpha;
+			}
+		} else {
+			const color = [];
+			for (i = 0; i < labels.length; i++) {
+				color.push(object[labels[i]]);
+			}
+
+			this.color = zeroArray(color);
+		}
 	}
 
 	// Perform limitations (clamping, etc.)
