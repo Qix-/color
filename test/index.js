@@ -656,6 +656,18 @@ it('Number getters', () => {
 	equal(Color('rgb(10, 30, 25)').rgbNumber(), 0xA_1E_19);
 });
 
+it('clamps mutable RGB channels for darkness without changing them', () => {
+	const color = Color('black');
+	color.color[0] = 1000;
+	ok(color.isDark());
+	deepEqual(color.color, [1000, 0, 0]);
+
+	color.color[1] = 255;
+	color.color[0] = -1000;
+	ok(color.isLight());
+	deepEqual(color.color, [-1000, 255, 0]);
+});
+
 it('luminosity, etc.', () => {
 	equal(Color('white').luminosity(), 1);
 	equal(Color('black').luminosity(), 0);

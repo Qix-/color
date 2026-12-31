@@ -297,7 +297,10 @@ Color.prototype = {
 
 	isDark() {
 		// YIQ equation from http://24ways.org/2010/calculating-color-contrast
-		const rgb = this.rgb().color;
+		// RGB channels are mutable, so apply the same limits as rgb() without cloning the Color.
+		const rgb = this.model === 'rgb'
+			? limiters.rgb.map((limit, index) => limit(this.color[index]))
+			: this.rgb().color;
 		const yiq = (rgb[0] * 2126 + rgb[1] * 7152 + rgb[2] * 722) / 10000;
 		return yiq < 128;
 	},
