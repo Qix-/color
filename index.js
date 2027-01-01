@@ -197,7 +197,7 @@ Color.prototype = {
 	green: getset('rgb', 1, maxfn(255)),
 	blue: getset('rgb', 2, maxfn(255)),
 
-	hue: getset(['hsl', 'hsv', 'hsl', 'hwb', 'hcg'], 0, value => ((value % 360) + 360) % 360),
+	hue: getset(['hsl', 'hsv', 'hwb', 'hcg'], 0, value => ((value % 360) + 360) % 360),
 
 	saturationl: getset('hsl', 1, maxfn(100)),
 	lightness: getset('hsl', 2, maxfn(100)),
@@ -443,13 +443,13 @@ function roundToPlace(places) {
 }
 
 function getset(model, channel, modifier) {
-	model = Array.isArray(model) ? model : [model];
+	const models = Array.isArray(model) ? model : [model];
 
-	for (const m of model) {
+	for (const m of models) {
 		(limiters[m] ||= [])[channel] = modifier;
 	}
 
-	model = model[0];
+	model = models[0];
 
 	return function (value) {
 		let result;
@@ -464,7 +464,8 @@ function getset(model, channel, modifier) {
 			return result;
 		}
 
-		result = this[model]().color[channel];
+		// Converting an achromatic HWB color to HSL loses its hue.
+		result = models.includes(this.model) ? this.color[channel] : this[model]().color[channel];
 		if (modifier) {
 			result = modifier(result);
 		}
