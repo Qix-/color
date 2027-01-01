@@ -488,6 +488,12 @@ it('Channel getters/setters', () => {
 	}).hue(-260).hue(), 100);
 });
 
+it('Reads the stored hue even when the color is gray', () => {
+	equal(Color.hwb(120, 50, 50).hue(), 120);
+	equal(Color.hcg(240, 0, 50).hue(), 240);
+	equal(Color.rgb(0, 0, 255).hue(), 240);
+});
+
 it('Setting the same value', () => {
 	const colorString = '#BADA55';
 	const color = Color(colorString);
